@@ -1,33 +1,63 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> For Mintlify product knowledge (components, configuration, writing standards),
-> install the Mintlify skill: `npx skills add https://mintlify.com/docs`
-
 # Documentation project instructions
 
 ## About this project
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Run `mint dev` to preview locally
-- Run `mint broken-links` to check links
+- This is the **ProofForge** documentation site, built on
+  [Mintlify](https://mintlify.com).
+- ProofForge is a Lean-first multi-chain smart contract platform. The source
+  repository is
+  [DaviRain-Su/proof_forge](https://github.com/DaviRain-Su/proof_forge).
+- Pages are MDX files with YAML frontmatter.
+- Configuration lives in `docs.json`.
+- Run `mint dev` to preview locally.
+- Run `mint broken-links` to check links.
+
+## Site structure
+
+The site is bilingual (English + Chinese) using Mintlify's `navigation.languages`
+array in `docs.json`:
+
+- English (default): root-level pages + `concepts/`, `targets/`, `rfcs/`,
+  `reference/`.
+- Chinese: mirrors the English structure under `zh/`, plus a "中文分析" group
+  for native Chinese analysis docs.
+
+The English engineering docs are the authoritative source (synced from the
+ProofForge repo's `docs/` directory). Chinese pages are either translations of
+the English docs or native Chinese analysis documents.
 
 ## Terminology
 
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
+- "target" — a blockchain target family (EVM, Solana, NEAR, …). Use the
+  canonical target id (e.g. `solana-sbpf-asm`, not "Solana sBPF").
+- "portable IR" — the chain-neutral intermediate representation.
+- "capability" — a feature id routed per target (e.g. `events.emit`).
+- "Gate" — a phase-boundary completion check (Gate G0, Gate P0).
+- Keep CLI flags, target ids, capability ids, and file paths in code formatting
+  and untranslated in Chinese pages.
 
 ## Style preferences
 
-{/* Add any project-specific style rules below */}
-
-- Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
-- Use sentence case for headings
-- Bold for UI elements: Click **Settings**
-- Code formatting for file names, commands, paths, and code references
+- Use active voice and second person ("you") in English.
+- Keep sentences concise — one idea per sentence.
+- Use sentence case for English headings.
+- Bold for UI elements: Click **Settings**.
+- Code formatting for file names, commands, paths, and code references.
+- For Chinese pages, follow the source repo's
+  `scripts/i18n/glossary.json` for term consistency.
 
 ## Content boundaries
 
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+- The English engineering docs are authoritative. Do not introduce independent
+  engineering policy in Chinese pages.
+- Pages labeled "Planned" or "Research" describe work not yet implemented in
+  the source repo — keep those labels.
+- The source of truth for each topic lives in the ProofForge repo's `docs/`
+  directory; this site is a mirror. Update the source repo first, then sync.
+
+## MDX caveat
+
+Markdown content inside MDX is parsed as JSX-like syntax. Stray `<word>`
+placeholders (e.g. `--target <id>`) outside code blocks get parsed as JSX tags
+and break the build. Keep such placeholders inside backtick inline code or
+fenced code blocks.

@@ -1,68 +1,179 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "ProofForge",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#3B82F6",
+    "light": "#60A5FA",
+    "dark": "#1D4ED8"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Guides",
+        "language": "en",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Getting Started",
             "pages": [
               "index",
               "quickstart",
-              "development"
+              "onboarding",
+              "architecture",
+              "backend-status",
+              "roadmap"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/portable-ir",
+              "concepts/capability-registry",
+              "concepts/authoring-model",
+              "concepts/shared-scenario",
+              "concepts/formal-verification"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Targets",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "targets/overview",
+              "targets/evm",
+              "targets/solana-sbpf-asm",
+              "targets/wasm-near",
+              "targets/psy-dpn",
+              "targets/aleo-leo",
+              "targets/cloudflare-workers",
+              "targets/wasm-family",
+              "targets/move-family",
+              "targets/stellar-soroban",
+              "targets/internet-computer",
+              "targets/algorand-avm",
+              "targets/cardano-plutus-aiken",
+              "targets/tezos-michelson-ligo",
+              "targets/starknet-cairo",
+              "targets/ton-tvm",
+              "targets/bitcoin-script-miniscript",
+              "targets/zcash-shielded",
+              "targets/bitcoin-cash-cashscript",
+              "targets/kaspa-toccata",
+              "targets/solana-sbf"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "RFCs",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "rfcs/overview",
+              "rfcs/0001-multichain-platform",
+              "rfcs/0002-target-implementation-design",
+              "rfcs/0003-portable-ir-and-runtime",
+              "rfcs/0004-evm-semantic-plan",
+              "rfcs/0005-solana-sbpf-assembly-backend",
+              "rfcs/0006-multichain-token-sdk",
+              "rfcs/0007-unified-rust-test-framework",
+              "rfcs/0008-allocator-abstraction",
+              "rfcs/0009-cli-product-surface",
+              "rfcs/0010-resource-budgets-as-gates",
+              "rfcs/0011-runtime-error-model-and-client-generation",
+              "rfcs/0012-versioning-and-compatibility-policy",
+              "rfcs/0013-deployment-lifecycle-upgrades-and-signing"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/decisions",
+              "reference/validation-gates",
+              "reference/development-standards",
+              "reference/review-checklist",
+              "reference/implementation-backlog",
+              "reference/development-log",
+              "reference/platform-gaps",
+              "reference/gate-status"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "language": "zh",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "快速开始",
             "pages": [
-              "api-reference/introduction"
+              "zh/index",
+              "zh/quickstart",
+              "zh/onboarding",
+              "zh/architecture",
+              "zh/backend-status",
+              "zh/roadmap"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "核心概念",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "zh/concepts/portable-ir",
+              "zh/concepts/capability-registry",
+              "zh/concepts/authoring-model",
+              "zh/concepts/shared-scenario",
+              "zh/concepts/formal-verification"
+            ]
+          },
+          {
+            "group": "目标链",
+            "pages": [
+              "zh/targets/overview",
+              "zh/targets/evm",
+              "zh/targets/solana-sbpf-asm",
+              "zh/targets/wasm-near",
+              "zh/targets/psy-dpn",
+              "zh/targets/aleo-leo",
+              "zh/targets/cloudflare-workers",
+              "zh/targets/wasm-family",
+              "zh/targets/move-family",
+              "zh/targets/stellar-soroban",
+              "zh/targets/internet-computer",
+              "zh/targets/algorand-avm",
+              "zh/targets/cardano-plutus-aiken",
+              "zh/targets/tezos-michelson-ligo",
+              "zh/targets/starknet-cairo",
+              "zh/targets/ton-tvm",
+              "zh/targets/bitcoin-script-miniscript",
+              "zh/targets/zcash-shielded",
+              "zh/targets/bitcoin-cash-cashscript",
+              "zh/targets/kaspa-toccata",
+              "zh/targets/solana-sbf"
+            ]
+          },
+          {
+            "group": "RFC",
+            "pages": [
+              "zh/rfcs/overview",
+              "zh/rfcs/0001-multichain-platform",
+              "zh/rfcs/0002-target-implementation-design",
+              "zh/rfcs/0003-portable-ir-and-runtime",
+              "zh/rfcs/0004-evm-semantic-plan"
+            ]
+          },
+          {
+            "group": "参考",
+            "pages": [
+              "zh/reference/decisions",
+              "zh/reference/validation-gates",
+              "zh/reference/development-standards",
+              "zh/reference/review-checklist",
+              "zh/reference/implementation-backlog",
+              "zh/reference/gate-status",
+              "zh/reference/platform-gaps"
+            ]
+          },
+          {
+            "group": "中文分析",
+            "pages": [
+              "zh/feasibility-analysis",
+              "zh/architecture-review",
+              "zh/technical-implementation-plan",
+              "zh/zk-psy-target-analysis",
+              "zh/review-checklist"
             ]
           }
         ]
@@ -71,14 +182,9 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "GitHub",
+          "href": "https://github.com/DaviRain-Su/proof_forge",
+          "icon": "github"
         }
       ]
     }
@@ -90,33 +196,31 @@
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "label": "GitHub",
+        "href": "https://github.com/DaviRain-Su/proof_forge"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "label": "Quickstart",
+      "href": "/quickstart"
     }
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/DaviRain-Su/proof_forge"
     }
   }
 }

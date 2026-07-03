@@ -22,7 +22,23 @@ Thank you for your interest in contributing to our documentation! This guide wil
 6. Preview your changes at `http://localhost:3000`
 7. Commit your changes and submit a pull request
 
-For more details on local development, see our [development guide](development.mdx).
+For more details, see the [ProofForge repo](https://github.com/DaviRain-Su/proof_forge)
+and its [development standards](https://github.com/DaviRain-Su/proof_forge/blob/main/docs/development-standards.md).
+
+## ProofForge-specific notes
+
+- The **English engineering docs** in the
+  [ProofForge repo](https://github.com/DaviRain-Su/proof_forge) `docs/`
+  directory are the authoritative source. This Mintlify site is a mirror.
+  Update the source repo first, then sync changes here.
+- Chinese pages are either translations (`.zh.md` files synced from the source
+  repo's `docs/zh/`) or native Chinese analysis documents. Do not introduce
+  independent engineering policy in Chinese pages.
+- Keep CLI flags, target ids, capability ids, and file paths in code
+  formatting and untranslated in Chinese pages.
+- When writing MDX, keep `<placeholder>` tokens (like `--target <id>`) inside
+  backtick inline code or fenced code blocks — stray `<word>` outside code is
+  parsed as JSX and breaks the build.
 
 ## Writing guidelines
 
