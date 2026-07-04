@@ -8,10 +8,10 @@ Target id: **`evm`**
 Stage: **Experimental** — CI smoke tests, target registry, portable IR
 diagnostic/coverage gates, and EVM artifact metadata validation are wired.
 
-Related: [Capability registry](/concepts/capability-registry),
-[Shared scenario](/concepts/shared-scenario),
-[RFC 0002](/rfcs/0002-target-implementation-design),
-[RFC 0004](/rfcs/0004-evm-semantic-plan).
+Related: [Capability registry](/zh/concepts/capability-registry),
+[Shared scenario](/zh/concepts/shared-scenario),
+[RFC 0002](/zh/rfcs/0002-target-implementation-design),
+[RFC 0004](/zh/rfcs/0004-evm-semantic-plan).
 
 ## Pipeline
 
@@ -225,12 +225,12 @@ Parser rules (from `ProofForge/Cli.lean`):
 
 ## Implemented Capabilities
 
-Mapped to [capability-registry](/concepts/capability-registry) ids:
+Mapped to [capability-registry](/zh/concepts/capability-registry) ids:
 
 | Capability id | SDK / IR surface |
 |---|---|
 | `storage.scalar` | `Storage.load`, `Storage.store`; portable IR `Bool`/`U32`/`U64`/`Hash` scalar storage read/write, scalar storage compound assignment for numeric words, flat scalar storage struct field read/write, and whole flat scalar storage struct read/write |
-| `storage.map` | `Storage.mapLoad`, `Storage.mapStore`; portable IR `Map&lt;K, V, N&gt;` get/set/insert/contains and one-or-more-segment consecutive `mapKey` storage paths where `K` and `V` are word types (`Bool`, `U32`, `U64`, or `Hash`); `contains` uses ProofForge-managed presence slots so zero-valued keys can still be present |
+| `storage.map` | `Storage.mapLoad`, `Storage.mapStore`; portable IR `Map<K, V, N>` get/set/insert/contains and one-or-more-segment consecutive `mapKey` storage paths where `K` and `V` are word types (`Bool`, `U32`, `U64`, or `Hash`); `contains` uses ProofForge-managed presence slots so zero-valued keys can still be present |
 | `storage.array` | Partial: portable IR `Bool`/`U32`/`U64`/`Hash` fixed storage arrays and fixed arrays of flat structs lower to contiguous EVM storage slots with runtime index bounds checks; word and flat-struct storage arrays can feed fixed-array ABI returns and event aggregate fields through storage reads |
 | `data.fixed_array` | Partial: used by portable IR fixed storage arrays, single-segment index storage paths over word arrays, index+field storage paths over struct arrays, immutable and mutable local fixed-array values, fixed-array literals, static and dynamic local/literal index reads, static and dynamic local element assignment/compound assignment, whole local fixed-array assignment with RHS snapshotting, static and dynamic nested scalar local fixed-array reads, static and dynamic nested scalar local leaf assignment/compound assignment, nested whole local fixed-array assignment with RHS snapshotting, local fixed arrays and nested local fixed arrays of flat structs with static/dynamic field reads and writes plus whole local assignment with RHS snapshotting, flat static fixed-array ABI parameters/returns over U64/U32/Hash leaves, nested scalar fixed-array ABI parameters/returns, fixed-array ABI parameters/returns whose elements are flat structs, storage-backed fixed-array ABI returns from word arrays and fixed arrays of flat structs, nested fixed-array typed crosscall arguments/returns whose leaves are scalar words or flat structs, scalar fixed-array event data fields, fixed-array event fields whose elements are flat structs, and nested fixed-array event fields whose leaves are scalar words or flat structs, including non-indexed data flattening and indexed topic hashing from local values, storage array reads, and storage array struct field reads; zero-length ABI arrays, nested local arrays with unsupported aggregate/non-flat leaves, nested crosscall fixed arrays with non-flat struct or unsupported leaves, and unsupported element shapes still reject explicitly |
 | `data.struct` | Partial: portable IR flat immutable and mutable local struct values, flat struct elements inside local fixed arrays, struct literals, field access, static local field assignment/compound assignment, whole local struct assignment with RHS snapshotting, flat ABI-facing struct parameters/returns including Hash/bytes32 fields, fixed arrays of flat structs in ABI-facing parameters/returns, storage-backed fixed-array-of-flat-struct ABI returns, flat event data fields and indexed event topic hashing from local values, storage scalar struct reads, storage array struct field reads inside fixed arrays, and nested fixed-array event fields whose leaves are flat structs; flat scalar storage structs including whole read/write, and fixed storage arrays of flat structs lower by expanding supported fields to EVM words; nested fields and unsupported field shapes still reject explicitly |
@@ -244,6 +244,19 @@ Mapped to [capability-registry](/concepts/capability-registry) ids:
 | `control.bounded_loop` | Portable IR `boundedFor` lowers to Yul `for` loops with static bounds |
 | `crypto.hash` | Portable IR `Hash` values lower to one-word EVM `bytes32`; `hash` / `hash_two_to_one` lower to Yul `keccak256` helpers |
 | `account.explicit` | Partial: portable IR `contractId` context reads lower to Yul `address()` |
+
+### Arithmetic semantics
+
+EVM `add`, `sub`, and `mul` lower to **checked** helpers (`__pf_checked_add`,
+`__pf_checked_sub`, `__pf_checked_mul`) that revert on U256 overflow or
+underflow, matching Solidity 0.8 semantics. The helpers are emitted once per
+module that uses them. `div`, `mod`, exponentiation (`exp`), bitwise operators
+(`and`, `or`, `xor`, `not`), and shifts (`shl`, `shr`, `sar`) use the raw EVM
+builtins because they cannot overflow a 256-bit word. This checked-arithmetic
+behavior is shared by both lowering paths: the portable IR EVM plan
+(`Backend/Evm/IR.lean` `checkedArithmeticHelperFunctions`) and the legacy LCNF
+path (`Compiler/LCNF/EmitYul.lean`), so a contract compiled through either route
+reverts on add/sub/mul overflow rather than wrapping.
 
 Not supported on EVM (by design for other targets):
 
@@ -521,7 +534,8 @@ reverts, invalid typed return reverts, and unknown-selector reverts.
 
 `EvmExpressionProbe` validates scalar expression lowering directly rather than
 through storage or assignment side effects. It covers `U64` and `U32`
-arithmetic (`add`, `sub`, `mul`, `div`, `mod`), `U64` exponentiation through
+arithmetic (`add`, `sub`, `mul` via checked helpers that revert on overflow or
+underflow, plus `div`, `mod` via raw builtins), `U64` exponentiation through
 Yul `exp`, `U64`/`U32` bitwise operators and shifts with EVM operand ordering,
 predicate expressions (`eq`, `ne`, `lt`, `le`, `gt`, `ge`), boolean
 `and`/`or`/`not`, scalar literals, immutable local reads, supported
